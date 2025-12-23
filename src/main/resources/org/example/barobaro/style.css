@@ -1,0 +1,194 @@
+/* Основные стили приложения */
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 14px;
+}
+
+/* Стили для кнопок */
+.button {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 16px;
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #2980b9;
+}
+
+.button:pressed {
+    -fx-background-color: #1c639b;
+}
+
+.button:disabled {
+    -fx-background-color: #bdc3c7;
+    -fx-text-fill: #7f8c8d;
+}
+
+/* Кнопки удаления */
+.button.delete {
+    -fx-background-color: #e74c3c;
+}
+
+.button.delete:hover {
+    -fx-background-color: #c0392b;
+}
+
+/* Кнопки успеха */
+.button.success {
+    -fx-background-color: #2ecc71;
+}
+
+.button.success:hover {
+    -fx-background-color: #27ae60;
+}
+
+/* Стили для таблиц */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #ddd;
+    -fx-border-radius: 5px;
+}
+
+.table-view .column-header {
+    -fx-background-color: #ecf0f1;
+    -fx-font-weight: bold;
+    -fx-border-color: #ddd;
+}
+
+.table-view .table-row-cell {
+    -fx-border-color: #eee;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #f9f9f9;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+/* Стили для вкладок */
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #2c3e50;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #34495e;
+    -fx-text-fill: white;
+    -fx-padding: 10px 20px;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #3498db;
+    -fx-font-weight: bold;
+}
+
+/* Стили для текстовых полей и комбобоксов */
+.text-field, .combo-box, .date-picker, .text-area {
+    -fx-background-color: white;
+    -fx-border-color: #ddd;
+    -fx-border-radius: 4px;
+    -fx-padding: 5px;
+}
+
+.text-field:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: #3498db;
+}
+
+/* Стили для меток */
+.label {
+    -fx-text-fill: #2c3e50;
+}
+
+.label.title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+/* Стили для панелей */
+.border-pane, .vbox, .hbox, .grid-pane {
+    -fx-background-color: #ecf0f1;
+}
+
+/* Стили для области с заметками */
+.text-area {
+    -fx-background-color: white;
+    -fx-border-color: #ddd;
+    -fx-border-radius: 4px;
+}
+
+/* Стили для статуса временного слота */
+.label.status-good {
+    -fx-text-fill: #27ae60;
+    -fx-font-weight: bold;
+}
+
+.label.status-bad {
+    -fx-text-fill: #e74c3c;
+    -fx-font-weight: bold;
+}
+
+.label.status-warning {
+    -fx-text-fill: #f39c12;
+    -fx-font-weight: bold;
+}
+/* СТИЛИ ДЛЯ ВКЛАДОК (TAB)*/
+
+/* Фон области заголовков вкладок */
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #2c3e50;
+}
+
+/* Общие стили для вкладок */
+.tab-pane .tab {
+    -fx-background-color: #34495e;
+    -fx-background-radius: 5 5 0 0;
+    -fx-padding: 10px 20px;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+/* Стили для текста вкладок */
+.tab-pane .tab .tab-label {
+    -fx-text-fill: white !important; /* Цвет текста для неактивных вкладок */
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+}
+
+/* Стили для выбранной вкладки */
+.tab-pane .tab:selected {
+    -fx-background-color: #3498db;
+    -fx-background-radius: 5 5 0 0;
+    -fx-border-color: transparent;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: white !important;
+    -fx-font-weight: bold;
+}
+
+/* Стили при наведении на вкладку */
+.tab-pane .tab:hover {
+    -fx-background-color: #3d566e;
+}
+
+/* Стили для выбранной вкладки при наведении */
+.tab-pane .tab:selected:hover {
+    -fx-background-color: #2980b9;
+}
+
+.tab-pane .tab:selected:hover .tab-label {
+    -fx-text-fill: white !important;
+}
+
+/* Фокусная рамка (убираем) */
+.tab-pane:focused .tab-header-area .headers-region .tab:selected .focus-indicator {
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}

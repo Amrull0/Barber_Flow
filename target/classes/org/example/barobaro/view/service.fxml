@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.barobaro.controller.ServiceController">
+
+    <top>
+        <VBox spacing="10" style="-fx-padding: 10;">
+            <Label text="Услуги" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="servicesTable" BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" minWidth="50" />
+                <TableColumn fx:id="nameColumn" text="Название услуги" minWidth="200" />
+                <TableColumn fx:id="priceColumn" text="Цена (руб.)" minWidth="100" />
+                <TableColumn fx:id="durationColumn" text="Длительность (мин)" minWidth="120" />
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <VBox spacing="10" style="-fx-padding: 10;">
+            <Label text="Добавить/Редактировать услугу" style="-fx-font-weight: bold;" />
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" minWidth="100" />
+                    <ColumnConstraints minWidth="200" />
+                </columnConstraints>
+
+                <Label text="Название:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                <TextField fx:id="nameField" promptText="Введите название услуги"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+                <Label text="Цена (руб.):" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                <TextField fx:id="priceField" promptText="0.00"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+                <Label text="Длительность (мин):" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                <TextField fx:id="durationField" promptText="30"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+                <Label text="Описание:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                <TextArea fx:id="descriptionArea" promptText="Описание услуги (необязательно)"
+                          wrapText="true" maxHeight="100" maxWidth="200"
+                          GridPane.rowIndex="3" GridPane.columnIndex="1" />
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button fx:id="addButton" text="Добавить" onAction="#handleAddService"
+                        styleClass="success" />
+                <Button fx:id="updateButton" text="Обновить" onAction="#handleUpdateService" />
+                <Button fx:id="deleteButton" text="Удалить" onAction="#handleDeleteService"
+                        styleClass="delete" />
+                <Button fx:id="clearButton" text="Очистить" onAction="#handleClearForm" />
+            </HBox>
+        </VBox>
+    </bottom>
+
+</BorderPane>

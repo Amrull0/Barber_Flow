@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.barobaro.controller.AppointmentController">
+
+    <top>
+        <VBox spacing="10" style="-fx-padding: 10;">
+            <Label style="-fx-font-size: 18; -fx-font-weight: bold;" text="Записи клиентов" />
+
+            <HBox spacing="10">
+                <Label text="Фильтр по дате:" />
+                <DatePicker fx:id="filterDatePicker" />
+                <Button onAction="#handleFilterByDate" text="Показать" />
+                <Button onAction="#handleShowAll" text="Показать все" />
+                <Button onAction="#handleRefreshLists" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;" text="🔄 Обновить списки" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="appointmentsTable" BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="clientColumn" minWidth="150" text="Клиент" />
+                <TableColumn fx:id="barberColumn" minWidth="150" text="Барбер" />
+                <TableColumn fx:id="serviceColumn" minWidth="200" text="Услуги" />
+                <TableColumn fx:id="dateColumn" minWidth="150" text="Дата и время" />
+                <TableColumn fx:id="statusColumn" minWidth="100" text="Статус" />
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <VBox spacing="5" style="-fx-padding: 5;">
+            <Label style="-fx-font-weight: bold; -fx-font-size: 14;" text="Создать/Редактировать запись" />
+
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" minWidth="100" />
+                    <ColumnConstraints minWidth="200" />
+                    <ColumnConstraints halignment="RIGHT" minWidth="100" />
+                    <ColumnConstraints minWidth="200" />
+                </columnConstraints>
+
+                <!-- Первый ряд -->
+                <Label text="Клиент:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <ComboBox fx:id="clientComboBox" promptText="Выберите клиента" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Дата:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <DatePicker fx:id="datePicker" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                <!-- Второй ряд -->
+                <Label text="Барбер:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <ComboBox fx:id="barberComboBox" promptText="Выберите барбера" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Время:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                <HBox spacing="5" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                    <ComboBox fx:id="hourComboBox" prefWidth="80" />
+                    <Label text=":" />
+                    <ComboBox fx:id="minuteComboBox" prefWidth="80" />
+                </HBox>
+
+                <!-- Третий ряд: Услуги  -->
+                <Label text="Услуги:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <HBox spacing="10" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="2">
+
+                    <!-- Доступные услуги -->
+                    <VBox prefWidth="400" spacing="5">
+                        <Label style="-fx-font-size: 12;" text="Доступные услуги:" />
+                        <ListView fx:id="availableServicesList" prefHeight="117.0" prefWidth="208.0" />
+                    </VBox>
+
+                    <!-- Кнопки перемещения -->
+                    <VBox alignment="CENTER" spacing="10">
+                        <Button onAction="#addSelectedServices" prefHeight="34.0" prefWidth="114.0" style="-fx-font-size: 11;" text="→ Добавить" />
+                        <Button onAction="#removeSelectedServices" prefHeight="33.0" prefWidth="112.0" style="-fx-font-size: 11;" text="← Удалить" />
+                    </VBox>
+
+                    <!-- Выбранные услуги -->
+                    <VBox prefWidth="400" spacing="5">
+                        <Label style="-fx-font-size: 12;" text="Выбранные услуги:" />
+                        <ListView fx:id="selectedServicesList" prefHeight="120" />
+                    </VBox>
+                </HBox>
+
+                <!-- Четвертый ряд: Статус и заметки -->
+                <Label text="Статус времени:" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                <Label fx:id="timeSlotStatusLabel" styleClass="status-warning" text="Выберите параметры" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+
+                <!-- Пятый ряд: Заметки -->
+                <Label text="Заметки:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                <TextArea fx:id="notesArea" maxHeight="80" promptText="Дополнительные заметки (необязательно)" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4" GridPane.rowSpan="2" />
+            <rowConstraints>
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+            </rowConstraints>
+            </GridPane>
+
+            <!-- Кнопки управления -->
+            <HBox spacing="10">
+                <Button fx:id="addButton" onAction="#handleAddAppointment" prefWidth="120" styleClass="success" text="Создать запись" />
+                <Button fx:id="updateButton" onAction="#handleUpdateAppointment" prefWidth="100" text="Обновить" />
+                <Button fx:id="cancelButton" onAction="#handleCancelAppointment" prefWidth="120" text="Отменить запись" />
+                <Button fx:id="completeButton" onAction="#handleCompleteAppointment" prefWidth="100" text="Выполнено" />
+                <Button fx:id="deleteButton" onAction="#handleDeleteAppointment" prefWidth="100" styleClass="delete" text="Удалить" />
+                <Button fx:id="clearButton" onAction="#handleClearForm" prefWidth="100" text="Очистить" />
+            </HBox>
+        </VBox>
+    </bottom>
+
+</BorderPane>

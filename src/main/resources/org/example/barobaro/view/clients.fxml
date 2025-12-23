@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.barobaro.controller.ClientController">
+
+    <top>
+        <VBox spacing="10" style="-fx-padding: 10;">
+            <Label text="Клиенты" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+            <HBox spacing="10">
+                <TextField fx:id="searchField" promptText="Поиск клиентов..." prefWidth="300" />
+                <Button text="Поиск" onAction="#handleSearch" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="clientsTable" BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" minWidth="50" />
+                <TableColumn fx:id="lastNameColumn" text="Фамилия" minWidth="150" />
+                <TableColumn fx:id="firstNameColumn" text="Имя" minWidth="150" />
+                <TableColumn fx:id="phoneColumn" text="Телефон" minWidth="150" />
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <VBox spacing="10" style="-fx-padding: 10;">
+            <Label text="Добавить/Редактировать клиента" style="-fx-font-weight: bold;" />
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" minWidth="80" />
+                    <ColumnConstraints minWidth="200" />
+                </columnConstraints>
+
+                <Label text="Имя:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                <TextField fx:id="firstNameField" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+                <Label text="Фамилия:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                <TextField fx:id="lastNameField" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+                <Label text="Телефон:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                <TextField fx:id="phoneField" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button fx:id="addButton" text="Добавить" onAction="#handleAddClient" />
+                <Button fx:id="updateButton" text="Обновить" onAction="#handleUpdateClient" />
+                <Button fx:id="deleteButton" text="Удалить" onAction="#handleDeleteClient" />
+                <Button fx:id="clearButton" text="Очистить" onAction="#handleClearForm" />
+            </HBox>
+        </VBox>
+    </bottom>
+
+</BorderPane>

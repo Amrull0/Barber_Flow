@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
+
+<?import javafx.scene.shape.Rectangle?>
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.barobaro.controller.ScheduleController">
+
+    <top>
+        <VBox spacing="10" style="-fx-padding: 10;">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Расписание" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+                <Label text="|" style="-fx-text-fill: #ccc;" />
+                <Label fx:id="currentDateLabel" style="-fx-font-size: 14;" />
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="← Предыдущий день" onAction="#handlePreviousDay" />
+                <DatePicker fx:id="scheduleDatePicker" />
+                <Button text="Сегодня" onAction="#handleToday" />
+                <Button text="Следующий день →" onAction="#handleNextDay" />
+
+                <Separator orientation="VERTICAL" />
+
+                <ComboBox fx:id="barberFilterComboBox" promptText="Все барберы" />
+                <Button fx:id="refreshScheduleButton" text="🔄 Обновить"
+                        onAction="#handleRefreshSchedule"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white;" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" BorderPane.alignment="CENTER">
+            <VBox fx:id="scheduleContainer" spacing="10" style="-fx-padding: 10;" />
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" style="-fx-padding: 10; -fx-alignment: center;">
+            <Label text="Легенда:" style="-fx-font-weight: bold;" />
+            <HBox spacing="5" alignment="CENTER_LEFT">
+                <Rectangle width="20" height="20" style="-fx-fill: #d4edda; -fx-stroke: #c3e6cb;" />
+                <Label text=" - Свободно" />
+            </HBox>
+            <HBox spacing="5" alignment="CENTER_LEFT">
+                <Rectangle width="20" height="20" style="-fx-fill: #f8d7da; -fx-stroke: #f5c6cb;" />
+                <Label text=" - Занято" />
+            </HBox>
+            <HBox spacing="5" alignment="CENTER_LEFT">
+                <Rectangle width="20" height="20" style="-fx-fill: #fff3cd; -fx-stroke: #ffeaa7;" />
+                <Label text=" - Текущее время" />
+            </HBox>
+        </HBox>
+    </bottom>
+
+</BorderPane>

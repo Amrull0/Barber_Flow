@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<TabPane fx:id="mainTabPane" xmlns="http://javafx.com/javafx/17"
+         xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="org.example.barobaro.controller.MainController"
+         tabClosingPolicy="UNAVAILABLE"
+         >
+
+    <tabs>
+        <Tab fx:id="appointmentsTab" text="Записи">
+            <!-- Content will be loaded dynamically -->
+        </Tab>
+        <Tab fx:id="scheduleTab" text="Расписание">
+            <!-- Content will be loaded dynamically -->
+        </Tab>
+        <Tab fx:id="clientsTab" text="Клиенты">
+            <!-- Content will be loaded dynamically -->
+        </Tab>
+        <Tab fx:id="barbersTab" text="Барберы">
+            <!-- Content will be loaded dynamically -->
+        </Tab>
+        <Tab fx:id="servicesTab" text="Услуги">
+            <!-- Content will be loaded dynamically -->
+        </Tab>
+
+    </tabs>
+
+</TabPane>
